@@ -10,7 +10,7 @@ const STRINGS = {
   replay: "Replay this step", pause: "Pause traffic", resume: "Resume traffic",
   fullscreen: "Show the diagram full screen", exitFullscreen: "Exit full screen", back: "Back", next: "Next",
   inThisLesson: "In this lesson", problem: "Problem", keyIdea: "Key idea", youllLearn: "You'll learn",
-  readLesson: "Read lesson", continueLearning: "Continue learning", startCourse: "Start the course",
+  readLesson: "Read lesson", continueLearning: "Continue learning", startCourse: "Start the course", continueCourse: "Continue course", courseComplete: "Course complete",
   browseOutline: "Browse the outline", allFree: "All 40 lessons free", progress: "Your progress",
   notStarted: "Not started", howItWorks: "How it works", features: "Features", useCases: "Use cases",
   faq: "FAQ", techRefs: "Technical references", moreFromUs: "More from us",

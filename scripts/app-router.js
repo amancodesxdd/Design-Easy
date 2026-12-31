@@ -49,6 +49,41 @@ const AppRouter = {
     location.hash = hash;
   },
 
+  /* Find where the user should resume.
+     Returns a lesson URL like "#/lesson/id/step" or null if nothing started. */
+  getResumeUrl() {
+    const progress = AppState.progress;
+    const lessonIds = Object.keys(progress);
+    if (lessonIds.length === 0) return null;
+
+    let resume = null;
+    lessonIds.forEach(function (id) {
+      const p = progress[id];
+      const lesson = findLesson(id);
+      if (!lesson) return;
+      const completed = p.completedSteps.length >= lesson.steps.length;
+      if (!completed) {
+        const lastStep = p.lastStep || 1;
+        const url = "#/lesson/" + id + "/" + lastStep;
+        if (!resume || lastStep > resume.step) {
+          resume = { url: url, step: lastStep };
+        }
+      }
+    });
+    return resume ? resume.url : null;
+  },
+
+  /* Check if all lessons are completed */
+  isCourseComplete() {
+    const completed = AppState.completedLessonIds();
+    return completed.length >= LESSONS.length;
+  },
+
+  /* Check if any progress exists */
+  hasAnyProgress() {
+    return Object.keys(AppState.progress).length > 0;
+  },
+
   clear() {
     if (window.AppDiagram && AppDiagram.stop) AppDiagram.stop();
     this.root.innerHTML = "";
@@ -83,7 +118,19 @@ const AppRouter = {
           lessons — everything is open and free in your browser.
         </p>
         <div class="hero-actions">
-          <button class="btn btn-lg btn-green" id="hero-start">${t("startCourse")}</button>
+          ${(function () {
+            const resumeUrl = AppRouter.getResumeUrl();
+            const isComplete = AppRouter.isCourseComplete();
+            const hasProgress = AppRouter.hasAnyProgress();
+
+            if (isComplete) {
+              return `<button class="btn btn-lg btn-green" id="hero-start" disabled>${t("courseComplete")}</button>`;
+            }
+            if (hasProgress && resumeUrl) {
+              return `<button class="btn btn-lg btn-green" id="hero-start">${t("continueCourse")}</button>`;
+            }
+            return `<button class="btn btn-lg btn-green" id="hero-start">${t("startCourse")}</button>`;
+          })()}
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><strong>40</strong><span>lessons</span></div>
@@ -332,7 +379,9 @@ const AppRouter = {
 
     // Wire hero buttons
     container.querySelector("#hero-start").addEventListener("click", function () {
-      AppRouter.navigate("#/lesson/web-request-lifecycle/1");
+      if (AppRouter.isCourseComplete()) return;
+      const resumeUrl = AppRouter.getResumeUrl();
+      AppRouter.navigate(resumeUrl || "#/lesson/web-request-lifecycle/1");
     });
 
     // Progress widgets (if present)
