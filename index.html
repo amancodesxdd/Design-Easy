@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Design Easy — system design in 40 animated lessons. Trace requests through real architectures, step by step. All lessons are free." />
+  <meta name="theme-color" content="#f5f0e4" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://designeasy.app/" />
+  <title>Design Easy — System Design in 40 Animated Lessons</title>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://designeasy.app/" />
+  <meta property="og:title" content="Design Easy — System Design in 40 Animated Lessons" />
+  <meta property="og:description" content="Trace requests step-by-step through animated diagrams with timing metrics and traffic figures at every stage. No paywall, no locked lessons — everything is open and free in your browser." />
+  <meta property="og:image" content="https://designeasy.app/og-image.svg" />
+  <meta property="og:site_name" content="Design Easy" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@designeasy" />
+  <meta name="twitter:title" content="Design Easy — System Design in 40 Animated Lessons" />
+  <meta name="twitter:description" content="Trace requests step-by-step through animated diagrams with timing metrics and traffic figures at every stage. No paywall, no locked lessons — everything is open and free in your browser." />
+  <meta name="twitter:image" content="https://designeasy.app/og-image.svg" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Design Easy",
+      "url": "https://designeasy.app/",
+      "logo": "https://designeasy.app/favicon.svg"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Design Easy",
+      "url": "https://designeasy.app/",
+      "description": "System design in 40 animated lessons. Trace requests through real architectures, step by step. All lessons are free.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://designeasy.app/#/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="app" tabindex="-1"></main>
+  <div id="site-footer"></div>
+
+  <!-- Search command palette -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="command-search-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+        <label class="sr-only" id="search-title" for="lesson-search">Search lessons and concepts</label>
+        <input id="lesson-search" type="search" autocomplete="off" placeholder="Search lessons & concepts…" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="command-body" id="search-results"></div>
+      <div class="command-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span class="command-count" id="search-count"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile course drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="course-drawer" aria-label="Course outline" hidden>
+    <div class="drawer-head">
+      <span class="logo-mini"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span> Course outline</span>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close course outline">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="lessons-scaling.js"></script>
+  <script src="lessons-data.js"></script>
+  <script src="lessons-architecture.js"></script>
+  <script src="lessons-applied.js"></script>
+  <script src="app-state.js"></script>
+  <script src="app-router.js"></script>
+  <script src="app-lesson.js"></script>
+  <script src="app-diagram-scenes.js"></script>
+  <script src="app-diagram.js"></script>
+  <script src="app-ui.js"></script>
+  <script>
+    AppState.init();
+    AppRouter.init();
+    AppUI.init();
+  </script>
+</body>
+</html>
